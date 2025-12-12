@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>NASA 위성 표면 보기</title>
+<style>
+    body {
+        background: #000;
+        color: #fff;
+        font-family: Arial;
+        text-align: center;
+        padding: 20px;
+    }
+    input {
+        padding: 10px;
+        margin: 5px;
+        border-radius: 5px;
+        border: none;
+        outline: none;
+    }
+    button {
+        padding: 10px 20px;
+        background: #1e88e5;
+        border: none;
+        color: white;
+        border-radius: 5px;
+        cursor: pointer;
+        margin-top: 10px;
+    }
+    img {
+        margin-top: 20px;
+        width: 80%;
+        border-radius: 10px;
+        border: 2px solid white;
+    }
+</style>
+</head>
+<body>
+
+<h1>🌍 NASA 인공위성 실시간 표면 보기</h1>
+
+<input id="lat" type="text" placeholder="위도 (예: 37.5665)">  
+<input id="lon" type="text" placeholder="경도 (예: 126.9780)">  
+<br>
+<button onclick="loadImage()">이미지 불러오기</button>
+
+<div id="result"></div>
+
+<script>
+function loadImage() {
+    const lat = document.getElementById("lat").value;
+    const lon = document.getElementById("lon").value;
+
+    if (!lat || !lon) {
+        alert("위도/경도를 입력하세요!");
+        return;
+    }
+
+    const apiKey = "2Bhi0IPhVnLQ79JqeOHQ6tgzYpkL5nSQDcbhoafv";
+
+    // NASA Earth Imagery API URL
+    const url = `https://api.nasa.gov/planetary/earth/imagery?lon=${lon}&lat=${lat}&dim=0.1&api_key=${apiKey}`;
+
+    document.getElementById("result").innerHTML =
+        `<img src="${url}" alt="위성 이미지 로딩중..." />`;
+}
+</script>
+
+</body>
+</html>
